@@ -1,6 +1,6 @@
 import cors from "cors";
 import express from "express";
-import morgan from "morgan";
+
 import adminRoutes from "./routes/admin.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import companiesRoutes from "./routes/companies.routes.js";
@@ -17,9 +17,9 @@ import { notFound } from "./middleware/notFound.js";
 
 export const app = express();
 
-app.use(cors({ origin: true, credentials: true }));
+app.use(cors({ origin: "https://spedicija.summasummarum.me", credentials: true }));
 app.use(express.json());
-app.use(morgan("dev"));
+app.disable("x-powered-by");
 
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "API radi" });

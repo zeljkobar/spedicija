@@ -4,6 +4,6 @@ export function errorHandler(error, req, res, next) {
   const status = error.status || (error.name === "ZodError" ? 400 : 500);
   res.status(status).json({
     success: false,
-    message: error.message || "Neocekivana greska"
+    message: status >= 500 ? "Greska na serveru." : error.name === "ZodError" ? "Provjerite unijete podatke." : error.message || "Neocekivana greska"
   });
 }

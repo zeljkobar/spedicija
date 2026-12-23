@@ -2,7 +2,8 @@ import jwt from "jsonwebtoken";
 import { prisma } from "../db.js";
 
 function jwtSecret() {
-  return process.env.JWT_SECRET || "promijeni-ovo-u-produkciji";
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET");
+  return process.env.JWT_SECRET;
 }
 
 export function signUserToken(user) {

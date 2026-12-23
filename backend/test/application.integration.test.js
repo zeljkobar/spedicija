@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import dotenv from "dotenv";
 import bcrypt from "bcryptjs";
@@ -9,6 +10,7 @@ dotenv.config();
 test("application integration against local PostgreSQL", { skip: process.env.RUN_DATABASE_TESTS !== "1" }, async (t) => {
   const url = new URL(process.env.DATABASE_URL);
   assert.ok(["localhost", "127.0.0.1", "::1"].includes(url.hostname), "Only a local test database is allowed");
+  process.env.JWT_SECRET = randomBytes(32).toString("hex");
   const { prisma } = await import("../src/db.js");
   const { app } = await import("../src/app.js");
   const tag = `QA-${Date.now()}`;

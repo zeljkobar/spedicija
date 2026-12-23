@@ -427,7 +427,7 @@ function ChangePasswordPanel({ onDone }) {
 }
 
 function LoginScreen({ onLogin }) {
-  const [form, setForm] = useState({ email: "admin@spedicija.local", password: "admin12345" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 

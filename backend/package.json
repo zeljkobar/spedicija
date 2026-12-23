@@ -7,7 +7,7 @@
   "scripts": {
     "test:integration": "node test/run-integration.js",
     "test": "node --test src/services/invoicePayments.test.js test/payments-api.test.js",
-    "dev": "nodemon src/server.js",
+    "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
@@ -20,12 +20,12 @@
     "dotenv": "^16.5.0",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0",
-    "spedicija": "file:..",
-    "zod": "^3.25.51"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10",
     "prisma": "^6.9.0"
+  },
+  "overrides": {
+    "qs": "6.16.3"
   }
 }

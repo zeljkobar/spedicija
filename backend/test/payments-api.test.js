@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { app } from "../src/app.js";
 import { prisma } from "../src/db.js";
@@ -7,6 +8,7 @@ import { signUserToken } from "../src/middleware/auth.js";
 
 // Exercise the real HTTP routes with an isolated, rollback-capable database substitute.
 test("KIF/KUF payment API", async (t) => {
+  process.env.JWT_SECRET = randomBytes(32).toString("hex");
   const originalTransaction = prisma.$transaction;
   const originalFindMany = prisma.invoice.findMany;
   const originalUserFind = prisma.user.findUnique;

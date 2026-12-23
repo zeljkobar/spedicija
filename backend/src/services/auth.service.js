@@ -2,12 +2,6 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../db.js";
 import { signUserToken } from "../middleware/auth.js";
 
-const DEFAULT_ADMIN = {
-  name: process.env.ADMIN_NAME || "Administrator",
-  email: process.env.ADMIN_EMAIL || "admin@spedicija.local",
-  password: process.env.ADMIN_PASSWORD || "admin12345"
-};
-
 function publicUser(user) {
   return {
     id: user.id,
@@ -19,22 +13,8 @@ function publicUser(user) {
   };
 }
 
-export async function ensureDefaultAdmin() {
-  const usersCount = await prisma.user.count();
-  if (usersCount > 0) return null;
-
-  return prisma.user.create({
-    data: {
-      name: DEFAULT_ADMIN.name,
-      email: DEFAULT_ADMIN.email,
-      passwordHash: await bcrypt.hash(DEFAULT_ADMIN.password, 10),
-      role: "SUPER_ADMIN"
-    }
-  });
-}
-
 export async function login({ email, password }) {
-  await ensureDefaultAdmin();
+
 
   const user = await prisma.user.findUnique({
     where: { email: email.trim().toLowerCase() },
